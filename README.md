@@ -8,7 +8,7 @@ Everything runs locally. Your CV, your data and your passwords stay on your mach
 
 ⭐ **If JobHunter helps you, please star this repo.** It helps other job seekers find it.
 
-> 📖 **Prefer a visual guide?** Open [`docs/guide.html`](docs/guide.html) in your browser (English + العربية).
+> 📖 **Step-by-step guide (English + العربية):** [khaled1907.github.io/Job_Hunter/docs/guide.html](https://khaled1907.github.io/Job_Hunter/docs/guide.html)
 
 ---
 
@@ -163,7 +163,7 @@ If JobHunter saved you time or landed you an interview:
 3. من صفحة **Settings**: اكتب الوظايف اللي بتدوّر عليها، وارفع الـ CV، ووصّل الجيميل بـ App Password، وضيف مفتاح Gemini المجاني (اختياري). ولو عايز، وصّل لينكدإن وفيسبوك من **Hiring posts**. البوستات بتتقري مرتين بس في اليوم عشان حسابك مايتقفلش.
 4. البرنامج مش هيبعت حاجة من غير موافقتك: من **Jobs ← Ready to send** راجع الإيميل ودوس إرسال. ولما تطمن، تقدر تخليه يبعت أوتوماتيك من **Settings ← Automation**.
 
-كل بياناتك والباسوردات بتفضل على جهازك، ومفيش أي حاجة بتترفع على أي سيرفر. الشرح الكامل في [`docs/guide.html`](docs/guide.html).
+كل بياناتك والباسوردات بتفضل على جهازك، ومفيش أي حاجة بتترفع على أي سيرفر. الشرح الكامل خطوة بخطوة: [khaled1907.github.io/Job_Hunter/docs/guide.html](https://khaled1907.github.io/Job_Hunter/docs/guide.html)
 
 لو البرنامج فادك، ادّيله ⭐ على GitHub عشان يوصل لناس أكتر.
 
