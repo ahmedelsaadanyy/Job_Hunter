@@ -1,0 +1,30 @@
+# Your personal data: database, CV, browser logins, logs, local secrets. Never commit.
+data/
+*.db
+*.db-shm
+*.db-wal
+*.log
+.secrets.json
+browser-profile/
+browser-public/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Local env files (if you add any)
+.env
+.env.*
+
+# Local tool caches
+.impeccable/

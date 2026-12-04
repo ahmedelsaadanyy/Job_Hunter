@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JobHunter – How to use</title>
+<style>
+  :root {
+    --bg: #f7f7f8; --card: #ffffff; --text: #1b1c1f; --muted: #5d6170;
+    --line: #e3e4e8; --accent: #2742c8; --accent-soft: #e8ecfb; --code: #f0f1f4;
+  }
+  html[data-theme="dark"] {
+    --bg: #111214; --card: #1a1b1f; --text: #ececf0; --muted: #a3a6b3;
+    --line: #2c2e34; --accent: #8ea2ff; --accent-soft: #232a4a; --code: #24262c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 24px 18px 48px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; }
+  .logo { width: 34px; height: 34px; border-radius: 9px; display: block; }
+  .toggles { display: flex; gap: 8px; }
+  button {
+    font: inherit; font-size: 14px; color: var(--text); background: var(--card);
+    border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; cursor: pointer;
+  }
+  button:hover { border-color: var(--accent); }
+  .intro { color: var(--muted); margin: 6px 0 24px; }
+  ol.steps { list-style: none; padding: 0; margin: 0; counter-reset: step; }
+  ol.steps > li {
+    counter-increment: step; position: relative; background: var(--card);
+    border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px 16px 64px; margin-bottom: 12px;
+  }
+  html[dir="rtl"] ol.steps > li { padding: 16px 64px 16px 18px; }
+  ol.steps > li::before {
+    content: counter(step); position: absolute; inset-inline-start: 16px; top: 16px;
+    width: 32px; height: 32px; border-radius: 50%; background: var(--accent-soft); color: var(--accent);
+    display: grid; place-items: center; font-weight: 700;
+  }
+  h1 { font-size: 30px; line-height: 1.25; margin: 22px 0 6px; letter-spacing: -0.01em; }
+  h2 { font-size: 17px; margin: 0 0 4px; }
+  h3 { font-size: 22px; margin: 36px 0 12px; }
+  p { margin: 4px 0; }
+  ul { margin: 6px 0; padding-inline-start: 20px; }
+  code, kbd {
+    font-family: Consolas, "Cascadia Mono", monospace; font-size: 14px;
+    background: var(--code); border-radius: 5px; padding: 1px 6px;
+  }
+  .opt { font-size: 12px; font-weight: 600; color: var(--muted); border: 1px solid var(--line); border-radius: 20px; padding: 1px 8px; margin-inline-start: 6px; vertical-align: middle; }
+  ol.sub { margin: 10px 0 4px; padding-inline-start: 22px; }
+  ol.sub li { margin: 4px 0; }
+  .hint-line { color: var(--muted); font-size: 14.5px; margin-top: 8px; }
+  .note b { color: var(--text); }
+  .note { background: var(--accent-soft); border-radius: 10px; padding: 12px 14px; margin-top: 8px; }
+  a { color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  td { padding: 10px 14px; border-top: 1px solid var(--line); vertical-align: top; }
+  tr:first-child td { border-top: 0; }
+  td:first-child { color: var(--muted); width: 45%; }
+  footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); text-align: center; color: var(--muted); font-size: 15px; }
+  footer strong { color: var(--text); }
+  .star { display: inline-block; margin-top: 10px; padding: 8px 16px; border-radius: 8px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; }
+  html[data-theme="dark"] .star { color: #111214; }
+  /* language switching */
+  html[lang="en"] [lang="ar"], html[lang="ar"] [lang="en"] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <img class="logo" src="data:image/png;base64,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" alt="">
+      JobHunter
+    </div>
+    <div class="toggles">
+      <button id="lang-btn" type="button" aria-label="Switch language">العربية</button>
+      <button id="theme-btn" type="button" aria-label="Switch theme">🌙</button>
+    </div>
+  </header>
+
+  <h1 lang="en">How to use JobHunter</h1>
+  <h1 lang="ar">إزاي تستخدم JobHunter</h1>
+  <p class="intro" lang="en">JobHunter runs on your Windows laptop, searches for jobs all day, emails your CV to matching jobs, and tells you when companies reply. Follow these steps once and you're done.</p>
+  <p class="intro" lang="ar">JobHunter برنامج بيشتغل على اللابتوب بتاعك (ويندوز). بيدوّر على وظايف طول اليوم، ويبعت الـ CV بتاعك للوظايف المناسبة، ويقولك لما الشركات ترد. اعمل الخطوات دي مرة واحدة وخلاص.</p>
+
+  <ol class="steps">
+    <li>
+      <h2 lang="en">Download it</h2>
+      <h2 lang="ar">نزّل البرنامج</h2>
+      <p lang="en">On the <a href="https://github.com/khaled1907/Job_Hunter" target="_blank" rel="noopener">GitHub page</a> click the green <b>Code</b> button → <b>Download ZIP</b>. Extract it to a folder you'll keep, e.g. <code>Documents\JobHunter</code>.</p>
+      <p lang="ar">من <a href="https://github.com/khaled1907/Job_Hunter" target="_blank" rel="noopener">صفحة GitHub</a> دوس على الزرار الأخضر <b>Code</b> وبعدين <b>Download ZIP</b>. فك الضغط في فولدر هتسيبه على طول، مثلاً <code>Documents\JobHunter</code>.</p>
+    </li>
+    <li>
+      <h2 lang="en">Install it</h2>
+      <h2 lang="ar">سطّبه</h2>
+      <p lang="en">Double-click <code>install.bat</code>. If Python isn't on your PC it installs it for you. The first time takes 3–5 minutes.</p>
+      <p lang="ar">دبل كليك على <code>install.bat</code>. لو الجهاز مش عليه Python هينزّله لوحده. أول مرة بتاخد من ٣ لـ ٥ دقايق.</p>
+    </li>
+    <li>
+      <h2 lang="en">Open the dashboard</h2>
+      <h2 lang="ar">افتح الداشبورد</h2>
+      <p lang="en">It opens by itself in your browser at <code>http://127.0.0.1:8765</code>. Later, use the <b>JobHunter</b> icon on your Desktop.</p>
+      <p lang="ar">هيفتح لوحده في المتصفح على <code>http://127.0.0.1:8765</code>. بعد كده افتحه من أيقونة <b>JobHunter</b> على الديسكتوب.</p>
+    </li>
+    <li>
+      <h2 lang="en">Tell it what you want</h2>
+      <h2 lang="ar">قوله بتدوّر على إيه</h2>
+      <p lang="en">Go to <b>Settings</b> → write your job titles (e.g. <i>Frontend Developer</i>), your level and location, then your name, phone and links (used to sign your emails).</p>
+      <p lang="ar">ادخل على <b>Settings</b>، واكتب المسميات الوظيفية (مثلاً <i>Frontend Developer</i>) ومستواك ومكانك، وبعدين اسمك ورقمك ولينكاتك (بتتكتب في آخر الإيميل).</p>
+    </li>
+    <li>
+      <h2 lang="en">Upload your CV</h2>
+      <h2 lang="ar">ارفع الـ CV</h2>
+      <p lang="en">PDF or Word (.docx) with real text, not a scanned image. It's attached to every email and used to match jobs.</p>
+      <p lang="ar">PDF أو Word (.docx) فيه كلام حقيقي، مش صورة متصورة. بيتبعت مع كل إيميل وبيتقارن بكل وظيفة.</p>
+    </li>
+    <li>
+      <h2 lang="en">Connect Gmail</h2>
+      <h2 lang="ar">وصّل الجيميل</h2>
+      <p lang="en">JobHunter uses it to send your applications and read replies. You need an <b>App Password</b>, not your normal Gmail password.</p>
+      <p lang="ar">البرنامج بيستخدمه عشان يبعت الإيميلات ويقرأ الردود. محتاج <b>App Password</b>، مش باسورد الجيميل العادي.</p>
+      <ol class="sub" lang="en">
+        <li>Open <a href="https://myaccount.google.com/security" target="_blank" rel="noopener">myaccount.google.com/security</a> and turn on <b>2-Step Verification</b> (skip if it's already on).</li>
+        <li>Open <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener">myaccount.google.com/apppasswords</a>, type the name <code>JobHunter</code>, then click <b>Create</b>.</li>
+        <li>Copy the 16 letters Google shows you.</li>
+        <li>In JobHunter go to <b>Settings → Gmail</b>, enter your Gmail address, paste the 16 letters, then click <b>Connect Gmail</b>.</li>
+        <li>Click <b>Send a test email to myself</b> to make sure it works.</li>
+      </ol>
+      <ol class="sub" lang="ar">
+        <li>افتح <a href="https://myaccount.google.com/security" target="_blank" rel="noopener">myaccount.google.com/security</a> وفعّل <b>2-Step Verification</b> (لو مفعّل خلاص، عدّي الخطوة دي).</li>
+        <li>افتح <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener">myaccount.google.com/apppasswords</a>، واكتب اسم <code>JobHunter</code>، ودوس <b>Create</b>.</li>
+        <li>انسخ الـ ١٦ حرف اللي جوجل هيظهرهم لك.</li>
+        <li>في البرنامج ادخل على <b>Settings ← Gmail</b>، واكتب إيميلك، والزق الـ ١٦ حرف، ودوس <b>Connect Gmail</b>.</li>
+        <li>دوس <b>Send a test email to myself</b> عشان تتأكد إنه شغال.</li>
+      </ol>
+    </li>
+    <li>
+      <h2 lang="en">Connect AI (Google Gemini) <span class="opt">optional, recommended</span></h2>
+      <h2 lang="ar">وصّل الـ AI (Google Gemini) <span class="opt">اختياري، بس مهم</span></h2>
+      <p lang="en">With AI, every email is written for that specific job and jobs are scored more accurately. Gemini is free.</p>
+      <p lang="ar">مع الـ AI، كل إيميل بيتكتب مخصوص للوظيفة بتاعته، والوظايف بتتقيّم بدقة أكتر. وGemini ببلاش.</p>
+      <ol class="sub" lang="en">
+        <li>Open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> and sign in with any Google account.</li>
+        <li>Click <b>Create API key</b>, then copy the key.</li>
+        <li>In JobHunter go to <b>Settings → AI writing</b>, choose <b>Google Gemini</b> as the provider, paste the key in <b>API key</b>, and leave <b>Model</b> empty.</li>
+        <li>Click <b>Test</b>. When it says it works, click <b>Save</b>.</li>
+      </ol>
+      <ol class="sub" lang="ar">
+        <li>افتح <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> وسجّل دخول بأي حساب جوجل.</li>
+        <li>دوس <b>Create API key</b>، وانسخ المفتاح.</li>
+        <li>في البرنامج ادخل على <b>Settings ← AI writing</b>، واختار <b>Google Gemini</b> من Provider، والزق المفتاح في <b>API key</b>، وسيب <b>Model</b> فاضي.</li>
+        <li>دوس <b>Test</b>، ولما يقولك إنه شغال دوس <b>Save</b>.</li>
+      </ol>
+      <p class="hint-line" lang="en">Prefer Claude or ChatGPT? Choose <b>Anthropic Claude</b> (key from <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>) or <b>OpenAI</b> (key from <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">platform.openai.com</a>). These are paid.</p>
+      <p class="hint-line" lang="ar">بتفضّل Claude أو ChatGPT؟ اختار <b>Anthropic Claude</b> (المفتاح من <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>) أو <b>OpenAI</b> (المفتاح من <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">platform.openai.com</a>). دول بفلوس.</p>
+    </li>
+    <li>
+      <h2 lang="en">Connect LinkedIn &amp; Facebook <span class="opt">optional</span></h2>
+      <h2 lang="ar">وصّل لينكدإن وفيسبوك <span class="opt">اختياري</span></h2>
+      <p lang="en">This lets JobHunter read "we're hiring" posts on LinkedIn and in Facebook groups, take the email from the post and apply. (Searching LinkedIn <b>Jobs</b> already works without signing in.)</p>
+      <p lang="ar">ده بيخلّي البرنامج يقرأ بوستات "we're hiring" على لينكدإن وفي جروبات فيسبوك، وياخد الإيميل من البوست ويقدّم. (البحث في وظايف لينكدإن <b>Jobs</b> شغال أصلاً من غير تسجيل دخول.)</p>
+      <ol class="sub" lang="en">
+        <li>Go to <b>Settings → Hiring posts</b>.</li>
+        <li>Next to <b>LinkedIn posts</b> click <b>Sign in</b>. A browser window opens: log in to LinkedIn yourself. The window closes by itself a few seconds after you're in (you have 10 minutes).</li>
+        <li>Turn on the <b>LinkedIn posts</b> switch.</li>
+        <li>For Facebook do the same next to <b>Facebook groups</b>, then paste the links of the groups you want to watch, one per line. You must be a member of each group.</li>
+        <li>Click <b>Save</b>. To try it right away, click <b>Read posts now</b>.</li>
+      </ol>
+      <ol class="sub" lang="ar">
+        <li>ادخل على <b>Settings ← Hiring posts</b>.</li>
+        <li>جنب <b>LinkedIn posts</b> دوس <b>Sign in</b>. هيفتح شباك متصفح: سجّل دخول لينكدإن بنفسك. الشباك هيقفل لوحده بعد ثواني من ما تدخل (قدامك ١٠ دقايق).</li>
+        <li>شغّل زرار <b>LinkedIn posts</b>.</li>
+        <li>لفيسبوك اعمل نفس الحاجة جنب <b>Facebook groups</b>، وبعدين الزق لينكات الجروبات اللي عايز تتابعها، كل لينك في سطر. لازم تكون عضو في الجروب.</li>
+        <li>دوس <b>Save</b>. ولو عايز تجرب على طول، دوس <b>Read posts now</b>.</li>
+      </ol>
+      <div class="note" lang="en">
+        <b>Why only twice a day?</b> LinkedIn and Facebook can restrict accounts that look automated. To keep your account safe, posts are read <b>at most twice a day</b>, between 10 AM and 10 PM, at least 5 hours apart, a couple of pages each time, at a human pace. If a site ever shows a security check or signs you out, JobHunter <b>turns post reading off by itself</b> and tells you. Just sign in again later.
+        <br>JobHunter never sees or saves your password. Only the login session is kept, in your <code>data</code> folder.
+      </div>
+      <div class="note" lang="ar">
+        <b>ليه مرتين بس في اليوم؟</b> لينكدإن وفيسبوك ممكن يقيّدوا الحسابات اللي شكلها أوتوماتيك. عشان حسابك يفضل في أمان، البوستات بتتقري <b>مرتين بالكتير في اليوم</b>، ما بين ١٠ الصبح و١٠ بالليل، وبين كل مرة والتانية ٥ ساعات على الأقل، وكام صفحة بس كل مرة، وبسرعة شبه البني آدم. ولو أي موقع طلب منك security check أو عملك تسجيل خروج، البرنامج <b>بيقفل قراءة البوستات لوحده</b> ويقولك. سجّل دخول تاني بعدين وخلاص.
+        <br>البرنامج عمره ما بيشوف ولا بيحفظ الباسورد بتاعك. اللي بيتحفظ بس هو جلسة الدخول، في فولدر <code>data</code> عندك.
+      </div>
+    </li>
+    <li>
+      <h2 lang="en">Approve your emails</h2>
+      <h2 lang="ar">وافق على الإيميلات</h2>
+      <p lang="en">Nothing is sent without you. Open <b>Jobs → Ready to send</b>, click a job, then <b>Review and send email</b>. When you trust it, choose <b>Send my application automatically</b> in <b>Settings → Automation</b>.</p>
+      <p lang="ar">البرنامج مش بيبعت حاجة من غير موافقتك. افتح <b>Jobs ← Ready to send</b>، ودوس على الوظيفة، وبعدين <b>Review and send email</b>. ولما تطمن، اختار <b>Send my application automatically</b> من <b>Settings ← Automation</b>.</p>
+    </li>
+    <li>
+      <h2 lang="en">That's it</h2>
+      <h2 lang="ar">خلاص كده</h2>
+      <p lang="en">JobHunter now starts by itself with Windows (blue icon near the clock), searches all day, and sends you a Windows notification when emails are ready, when a good job needs you, and when companies reply.</p>
+      <p lang="ar">البرنامج هيشتغل لوحده مع الويندوز (أيقونة زرقا جنب الساعة)، ويدوّر طول اليوم، ويبعتلك إشعار لما يلاقي وظيفة كويسة أو حد يرد.</p>
+    </li>
+  </ol>
+
+  <h3 lang="en">Everyday controls</h3>
+  <h3 lang="ar">الاستخدام اليومي</h3>
+  <table>
+    <tr><td><span lang="en">Open the dashboard</span><span lang="ar">تفتح الداشبورد</span></td>
+        <td><span lang="en">Desktop icon <b>JobHunter</b></span><span lang="ar">أيقونة <b>JobHunter</b> على الديسكتوب</span></td></tr>
+    <tr><td><span lang="en">Pause automatic emails</span><span lang="ar">توقف الإرسال مؤقتاً</span></td>
+        <td><span lang="en">Right-click the tray icon → <b>Paused</b></span><span lang="ar">كليك يمين على الأيقونة جنب الساعة ← <b>Paused</b></span></td></tr>
+    <tr><td><span lang="en">Search right now</span><span lang="ar">يدوّر دلوقتي</span></td>
+        <td><span lang="en">Tray icon → <b>Search now</b></span><span lang="ar">الأيقونة ← <b>Search now</b></span></td></tr>
+    <tr><td><span lang="en">Stop it completely</span><span lang="ar">تقفله خالص</span></td>
+        <td><span lang="en">Tray icon → <b>Quit</b>, or <code>stop.bat</code></span><span lang="ar">الأيقونة ← <b>Quit</b>، أو <code>stop.bat</code></span></td></tr>
+    <tr><td><span lang="en">Remove it from startup</span><span lang="ar">تشيله من بدء التشغيل</span></td>
+        <td><code>uninstall.bat</code></td></tr>
+  </table>
+  <p class="note" lang="en">Closing the browser tab doesn't stop JobHunter; it keeps working in the background.</p>
+  <p class="note" lang="ar">قفل صفحة المتصفح مش بيقفل البرنامج، هو بيفضل شغال في الخلفية.</p>
+
+  <h3 lang="en">Your privacy</h3>
+  <h3 lang="ar">خصوصيتك</h3>
+  <ul lang="en">
+    <li>Everything runs on your laptop. No server, no account, no tracking.</li>
+    <li>Your Gmail App Password and AI key are saved in Windows Credential Manager, not in the folder.</li>
+    <li>Your jobs, CV copy and logs stay in the <code>data</code> folder. Don't share it.</li>
+  </ul>
+  <ul lang="ar">
+    <li>كل حاجة بتشتغل على جهازك. مفيش سيرفر ولا حساب ولا تتبع.</li>
+    <li>باسورد الجيميل ومفتاح الـ AI متخزنين في Windows Credential Manager، مش في الفولدر.</li>
+    <li>الوظايف ونسخة الـ CV والسجلات في فولدر <code>data</code>. ماتشاركهوش مع حد.</li>
+  </ul>
+
+  <h3 lang="en">Something wrong?</h3>
+  <h3 lang="ar">في مشكلة؟</h3>
+  <ul lang="en">
+    <li><b>Dashboard won't open:</b> run <code>start.bat</code>.</li>
+    <li><b>"Auto-apply is waiting":</b> connect Gmail and upload your CV.</li>
+    <li><b>Gmail won't connect:</b> use an App Password and make sure 2-Step Verification is on.</li>
+    <li><b>Moved the folder?</b> Run <code>install.bat</code> again.</li>
+  </ul>
+  <ul lang="ar">
+    <li><b>الداشبورد مش بيفتح:</b> شغّل <code>start.bat</code>.</li>
+    <li><b>مكتوب "Auto-apply is waiting":</b> وصّل الجيميل وارفع الـ CV.</li>
+    <li><b>الجيميل مش بيتوصل:</b> استخدم App Password واتأكد إن 2-Step Verification شغال.</li>
+    <li><b>نقلت الفولدر؟</b> شغّل <code>install.bat</code> تاني.</li>
+  </ul>
+
+  <footer>
+    <p lang="en">Made with ❤️ by <strong>Khaled Qandel</strong></p>
+    <p lang="ar">اتعمل بـ ❤️ بواسطة <strong>خالد قنديل</strong></p>
+    <p lang="en">If JobHunter helped you, please give it a ⭐ on GitHub. It helps others find it.</p>
+    <p lang="ar">لو البرنامج فادك، ادّيله ⭐ على GitHub عشان يوصل لناس أكتر.</p>
+    <a class="star" id="star-link" href="https://github.com/khaled1907/Job_Hunter" target="_blank" rel="noopener">⭐ Star on GitHub</a>
+  </footer>
+</div>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var langBtn = document.getElementById("lang-btn");
+    var themeBtn = document.getElementById("theme-btn");
+
+    function setLang(lang) {
+      root.lang = lang;
+      root.dir = lang === "ar" ? "rtl" : "ltr";
+      langBtn.textContent = lang === "ar" ? "English" : "العربية";
+      document.title = lang === "ar" ? "JobHunter – طريقة الاستخدام" : "JobHunter – How to use";
+      try { localStorage.setItem("jh-lang", lang); } catch (e) {}
+    }
+    function setTheme(theme) {
+      root.setAttribute("data-theme", theme);
+      themeBtn.textContent = theme === "dark" ? "☀️" : "🌙";
+      try { localStorage.setItem("jh-theme", theme); } catch (e) {}
+    }
+
+    var savedLang = null, savedTheme = null;
+    try { savedLang = localStorage.getItem("jh-lang"); savedTheme = localStorage.getItem("jh-theme"); } catch (e) {}
+    var browserAr = (navigator.language || "").toLowerCase().indexOf("ar") === 0;
+    var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+    setLang(savedLang || (browserAr ? "ar" : "en"));
+    setTheme(savedTheme || (prefersDark ? "dark" : "light"));
+
+    langBtn.onclick = function () { setLang(root.lang === "ar" ? "en" : "ar"); };
+    themeBtn.onclick = function () { setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark"); };
+  })();
+</script>
+</body>
+</html>
