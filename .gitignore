@@ -25,6 +25,3 @@ desktop.ini
 # Local env files (if you add any)
 .env
 .env.*
-
-# Local tool caches
-.impeccable/
