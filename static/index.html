@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JobHunter</title>
+<script>try{var __th=localStorage.getItem("jh-theme")||"light";document.documentElement.dataset.theme=__th;var __lg=localStorage.getItem("jh-lang")||"en";document.documentElement.lang=__lg;document.documentElement.dir=__lg==="ar"?"rtl":"ltr";}catch(e){document.documentElement.dataset.theme="light";}</script>
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -15,12 +16,13 @@
       <span>JobHunter</span>
     </div>
     <nav id="nav">
-      <a href="#overview" data-view="overview"><svg viewBox="0 0 24 24"><path d="M3 13h8V3H3zm0 8h8v-6H3zm10 0h8V11h-8zm0-18v6h8V3z"/></svg>Overview</a>
-      <a href="#jobs" data-view="jobs"><svg viewBox="0 0 24 24"><path d="M10 4h4a2 2 0 0 1 2 2v1h4a1 1 0 0 1 1 1v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a1 1 0 0 1 1-1h4V6a2 2 0 0 1 2-2zm0 3h4V6h-4z"/></svg>Jobs<b id="n-jobs"></b></a>
-      <a href="#applications" data-view="applications"><svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>Applications<b id="n-apps"></b></a>
-      <a href="#replies" data-view="replies"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg>Replies<b id="n-replies" class="signal"></b></a>
-      <a href="#settings" data-view="settings"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7 7 0 0 0-1.7-1L15 3h-4l-.3 2.9a7 7 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7 7 0 0 0 1.7 1L11 21h4l.3-2.9a7 7 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5A3.5 3.5 0 1 1 13 8.5a3.5 3.5 0 0 1 0 7z"/></svg>Settings</a>
+      <a href="#overview" data-view="overview"><svg viewBox="0 0 24 24"><path d="M3 13h8V3H3zm0 8h8v-6H3zm10 0h8V11h-8zm0-18v6h8V3z"/></svg><span data-i18n="nav.overview">Overview</span></a>
+      <a href="#jobs" data-view="jobs"><svg viewBox="0 0 24 24"><path d="M10 4h4a2 2 0 0 1 2 2v1h4a1 1 0 0 1 1 1v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a1 1 0 0 1 1-1h4V6a2 2 0 0 1 2-2zm0 3h4V6h-4z"/></svg><span data-i18n="nav.jobs">Jobs</span><b id="n-jobs"></b></a>
+      <a href="#applications" data-view="applications"><svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg><span data-i18n="nav.apps">Applications</span><b id="n-apps"></b></a>
+      <a href="#replies" data-view="replies"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg><span data-i18n="nav.replies">Replies</span><b id="n-replies" class="signal"></b></a>
+      <a href="#settings" data-view="settings"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7 7 0 0 0-1.7-1L15 3h-4l-.3 2.9a7 7 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7 7 0 0 0 1.7 1L11 21h4l.3-2.9a7 7 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5A3.5 3.5 0 1 1 13 8.5a3.5 3.5 0 0 1 0 7z"/></svg><span data-i18n="nav.settings">Settings</span></a>
     </nav>
+    <div class="rail-prefs"><button class="btn ghost js-theme-toggle" type="button" aria-label="Toggle theme"></button><button class="btn ghost js-lang-toggle" type="button" aria-label="Toggle language"></button></div>
     <div class="rail-foot" id="engine-pill"></div>
     <div class="rail-credit">Made by Khaled Qandel</div>
   </aside>
@@ -30,10 +32,12 @@
     <section id="view-overview" class="view">
       <header class="page-head">
         <div>
-          <h1>Overview</h1>
+          <h1 data-i18n="ov.title">Overview</h1>
           <p class="sub" id="engine-line">Starting…</p>
         </div>
         <div class="head-actions">
+          <button class="btn ghost js-theme-toggle" id="btn-theme" type="button">Dark mode</button>
+          <button class="btn ghost js-lang-toggle" id="btn-lang" type="button">عربي</button>
           <button class="btn ghost" id="btn-pause">Pause</button>
           <button class="btn primary" id="btn-run">Search now</button>
         </div>
@@ -42,22 +46,22 @@
       <div id="setup" class="setup" hidden></div>
 
       <div class="pipeline" id="pipeline">
-        <a class="stage" href="#jobs" data-f=""><span class="num" id="p-found">0</span><span class="lbl">Jobs found, all saved</span></a>
-        <a class="stage" href="#jobs" data-f="ready,apply_manually,applied,duplicate"><span class="num" id="p-matched">0</span><span class="lbl">Match your CV</span></a>
-        <a class="stage" href="#applications"><span class="num" id="p-applied">0</span><span class="lbl">Applied</span></a>
-        <a class="stage reply" href="#replies"><span class="num" id="p-replied">0</span><span class="lbl">Companies replied</span></a>
+        <a class="stage" href="#jobs" data-f=""><span class="num" id="p-found">0</span><span class="lbl" data-i18n="pipe.found">Jobs found, all saved</span></a>
+        <a class="stage" href="#jobs" data-f="ready,apply_manually,applied,duplicate"><span class="num" id="p-matched">0</span><span class="lbl" data-i18n="pipe.matched">Match your CV</span></a>
+        <a class="stage" href="#applications"><span class="num" id="p-applied">0</span><span class="lbl" data-i18n="pipe.applied">Applied</span></a>
+        <a class="stage reply" href="#replies"><span class="num" id="p-replied">0</span><span class="lbl" data-i18n="pipe.replied">Companies replied</span></a>
       </div>
       <p class="today" id="today-line"></p>
 
       <div class="grid2">
         <div class="panel">
-          <div class="panel-head"><h2>Needs you</h2></div>
+          <div class="panel-head"><h2 data-i18n="needs.title">Needs you</h2></div>
           <div id="needs" class="list"></div>
         </div>
         <div class="panel">
-          <div class="panel-head"><h2>Last 14 days</h2><span class="legend"><i class="k found"></i>Found <i class="k sent"></i>Sent <i class="k rep"></i>Replies</span></div>
+          <div class="panel-head"><h2 data-i18n="chart.title">Last 14 days</h2><span class="legend"><i class="k found"></i><span data-i18n="legend.found">Found</span> <i class="k sent"></i><span data-i18n="legend.sent">Sent</span> <i class="k rep"></i><span data-i18n="legend.replies">Replies</span></span></div>
           <div id="chart"></div>
-          <div class="panel-head" style="margin-top:18px"><h2>Recent searches</h2></div>
+          <div class="panel-head" style="margin-top:18px"><h2 data-i18n="runs.title">Recent searches</h2></div>
           <div id="runs" class="runs"></div>
         </div>
       </div>
@@ -66,118 +70,118 @@
     <!-- JOBS -->
     <section id="view-jobs" class="view" hidden>
       <header class="page-head">
-        <div><h1>Jobs</h1><p class="sub">Every job JobHunter found is saved here. Best matches first.</p></div>
-        <div class="head-actions"><button class="btn ghost" id="btn-paste">Add a post</button></div>
+        <div><h1 data-i18n="jobs.title">Jobs</h1><p class="sub" data-i18n="jobs.sub">Every job JobHunter found is saved here. Best matches first.</p></div>
+        <div class="head-actions"><button class="btn ghost" id="btn-paste" data-i18n="jobs.add">Add a post</button></div>
       </header>
       <div class="toolbar">
         <div class="seg" id="job-filter">
-          <button data-f="ready,apply_manually,applied,duplicate" class="on">Matches</button>
-          <button data-f="ready">Ready to send</button>
-          <button data-f="apply_manually">Apply on site</button>
-          <button data-f="applied">Applied</button>
-          <button data-f="skipped,ignored">Not a fit</button>
-          <button data-f="">All</button>
+          <button data-f="ready,apply_manually,applied,duplicate" class="on" data-i18n="f.matches">Matches</button>
+          <button data-f="ready" data-i18n="f.ready">Ready to send</button>
+          <button data-f="apply_manually" data-i18n="f.manual">Apply on site</button>
+          <button data-f="applied" data-i18n="f.applied">Applied</button>
+          <button data-f="skipped,ignored" data-i18n="f.notfit">Not a fit</button>
+          <button data-f="" data-i18n="f.all">All</button>
         </div>
-        <select id="job-work" aria-label="Work type">
-          <option value="">Any work type</option>
-          <option value="remote">Remote</option>
-          <option value="hybrid">Hybrid</option>
-          <option value="onsite">On-site</option>
+        <select id="job-work" data-i18n-aria="work.any" aria-label="Work type">
+          <option value="" data-i18n="work.any">Any work type</option>
+          <option value="remote" data-i18n="work.remote">Remote</option>
+          <option value="hybrid" data-i18n="work.hybrid">Hybrid</option>
+          <option value="onsite" data-i18n="work.onsite">On-site</option>
         </select>
-        <select id="job-where" aria-label="Location">
-          <option value="">Anywhere</option>
-          <option value="egypt">In Egypt</option>
-          <option value="egypt_or_remote">Egypt or remote</option>
-          <option value="remote_open">Remote, open to Egypt</option>
-          <option value="abroad">Outside Egypt</option>
+        <select id="job-where" data-i18n-aria="where.any" aria-label="Location">
+          <option value="" data-i18n="where.any">Anywhere</option>
+          <option value="egypt" data-i18n="where.egypt">In Egypt</option>
+          <option value="egypt_or_remote" data-i18n="where.egypt_remote">Egypt or remote</option>
+          <option value="remote_open" data-i18n="where.remote_open">Remote, open to Egypt</option>
+          <option value="abroad" data-i18n="where.abroad">Outside Egypt</option>
         </select>
-        <select id="job-source" aria-label="Source">
-          <option value="">All sources</option>
+        <select id="job-source" data-i18n-aria="src.all" aria-label="Source">
+          <option value="" data-i18n="src.all">All sources</option>
           <option value="linkedin">LinkedIn</option>
           <option value="wuzzuf">Wuzzuf</option>
-          <option value="facebook_post">Facebook posts</option>
-          <option value="linkedin_post">LinkedIn posts</option>
+          <option value="facebook_post" data-i18n="src.fbPosts">Facebook posts</option>
+          <option value="linkedin_post" data-i18n="src.liPosts">LinkedIn posts</option>
           <option value="remotive">Remotive</option>
           <option value="jobicy">Jobicy</option>
           <option value="remoteok">RemoteOK</option>
           <option value="arbeitnow">Arbeitnow</option>
-          <option value="pasted">Added by you</option>
+          <option value="pasted" data-i18n="src.added">Added by you</option>
         </select>
-        <input id="job-q" type="search" placeholder="Search title or company">
+        <input id="job-q" type="search" data-i18n-ph="search.ph" placeholder="Search title or company">
       </div>
       <div id="jobs-list" class="rows"></div>
     </section>
 
     <!-- APPLICATIONS -->
     <section id="view-applications" class="view" hidden>
-      <header class="page-head"><div><h1>Applications</h1><p class="sub">Every email sent and every job you marked as applied.</p></div></header>
+      <header class="page-head"><div><h1 data-i18n="apps.title">Applications</h1><p class="sub" data-i18n="apps.sub">Every email sent and every job you marked as applied.</p></div></header>
       <div class="panel flush"><table class="tbl" id="apps-table"></table></div>
     </section>
 
     <!-- REPLIES -->
     <section id="view-replies" class="view" hidden>
       <header class="page-head">
-        <div><h1>Replies</h1><p class="sub" id="replies-sub">Answers from companies, read from your Gmail inbox.</p></div>
-        <div class="head-actions"><button class="btn ghost" id="btn-check-replies">Check inbox now</button></div>
+        <div><h1 data-i18n="replies.title">Replies</h1><p class="sub" id="replies-sub" data-i18n="replies.sub">Answers from companies, read from your Gmail inbox.</p></div>
+        <div class="head-actions"><button class="btn ghost" id="btn-check-replies" data-i18n="replies.check">Check inbox now</button></div>
       </header>
       <div id="replies-list" class="list big"></div>
     </section>
 
     <!-- SETTINGS -->
     <section id="view-settings" class="view" hidden>
-      <header class="page-head"><div><h1>Settings</h1><p class="sub">Everything stays on this laptop. Passwords go to Windows Credential Manager.</p></div></header>
+      <header class="page-head"><div><h1 data-i18n="set.title">Settings</h1><p class="sub" data-i18n="set.sub">Everything stays on this laptop. Passwords go to Windows Credential Manager.</p></div></header>
 
       <div class="settings">
         <nav class="toc" id="toc">
-          <a href="#s-target">What you're looking for</a>
-          <a href="#s-cv">Your CV</a>
-          <a href="#s-gmail">Gmail</a>
-          <a href="#s-sites">Job sites</a>
-          <a href="#s-posts">Hiring posts</a>
-          <a href="#s-auto">Automation</a>
-          <a href="#s-email">Email template</a>
-          <a href="#s-ai">AI writing</a>
-          <a href="#s-log">Activity log</a>
+          <a href="#s-target" data-i18n="toc.target">What you're looking for</a>
+          <a href="#s-cv" data-i18n="toc.cv">Your CV</a>
+          <a href="#s-gmail" data-i18n="toc.gmail">Gmail</a>
+          <a href="#s-sites" data-i18n="toc.sites">Job sites</a>
+          <a href="#s-posts" data-i18n="toc.posts">Hiring posts</a>
+          <a href="#s-auto" data-i18n="toc.auto">Automation</a>
+          <a href="#s-email" data-i18n="toc.email">Email template</a>
+          <a href="#s-ai" data-i18n="toc.ai">AI writing</a>
+          <a href="#s-log" data-i18n="toc.log">Activity log</a>
         </nav>
         <div class="forms">
 
           <form class="card" id="s-target">
-            <h2>What you're looking for</h2>
-            <label>Job titles to search
+            <h2 data-i18n="set.target">What you're looking for</h2>
+            <label><span data-i18n="tgt.titles">Job titles to search</span>
               <div class="chips" id="roles-chips"></div>
-              <input id="role-input" placeholder="Type a title and press Enter, e.g. Backend Developer">
+              <input id="role-input" data-i18n-ph="tgt.titlesPh" placeholder="Type a title and press Enter, e.g. Backend Developer">
             </label>
-            <label>Describe it in your own words <span class="opt">optional</span>
-              <textarea id="f-prompt" rows="3" placeholder="e.g. Frontend roles with React or Next.js, in Cairo or remote, not senior"></textarea>
+            <label><span data-i18n="tgt.desc">Describe it in your own words</span> <span class="opt" data-i18n="set.optional">optional</span>
+              <textarea id="f-prompt" rows="3" data-i18n-ph="tgt.descPh" placeholder="e.g. Frontend roles with React or Next.js, in Cairo or remote, not senior"></textarea>
             </label>
-            <button type="button" class="btn small ghost" id="btn-ai-roles">Turn this into job titles with AI</button>
+            <button type="button" class="btn small ghost" id="btn-ai-roles" data-i18n="set.aiRoles">Turn this into job titles with AI</button>
             <div class="row3">
-              <label>Location<input id="f-location" placeholder="Egypt"></label>
-              <label>Seniority
-                <select id="f-seniority"><option value="any">Any</option><option value="junior">Junior</option><option value="mid">Mid-level</option><option value="senior">Senior</option></select>
+              <label><span data-i18n="tgt.location">Location</span><input id="f-location" data-i18n-ph="tgt.locPh" placeholder="Egypt"></label>
+              <label><span data-i18n="tgt.seniority">Seniority</span>
+                <select id="f-seniority"><option value="any" data-i18n="tgt.any">Any</option><option value="junior" data-i18n="tgt.junior">Junior</option><option value="mid" data-i18n="tgt.mid">Mid-level</option><option value="senior" data-i18n="tgt.senior">Senior</option></select>
               </label>
-              <label>Max years of experience a job can ask for<input id="f-maxyears" type="number" min="0" max="15"></label>
+              <label><span data-i18n="tgt.maxyears">Max years of experience a job can ask for</span><input id="f-maxyears" type="number" min="0" max="15"></label>
             </div>
-            <label class="check"><input type="checkbox" id="f-remote"> Include remote jobs</label>
+            <label class="check"><input type="checkbox" id="f-remote"> <span data-i18n="tgt.remote">Include remote jobs</span></label>
             <div class="row2">
-              <label>Must-have skills <span class="opt">comma separated</span><input id="f-keywords" placeholder="react, typescript"></label>
-              <label>Skip jobs that mention<input id="f-exclude" placeholder="wordpress, php, unpaid"></label>
+              <label><span data-i18n="tgt.must">Must-have skills</span> <span class="opt" data-i18n="tgt.comma">comma separated</span><input id="f-keywords" placeholder="react, typescript"></label>
+              <label><span data-i18n="tgt.skip">Skip jobs that mention</span><input id="f-exclude" placeholder="wordpress, php, unpaid"></label>
             </div>
-            <h3>About you <span class="opt">used in emails</span></h3>
+            <h3><span data-i18n="tgt.about">About you</span> <span class="opt" data-i18n="tgt.used">used in emails</span></h3>
             <div class="row2">
-              <label>Full name<input id="f-name"></label>
-              <label>One-line headline<input id="f-headline" placeholder="Frontend developer (React, Next.js)"></label>
+              <label><span data-i18n="tgt.full">Full name</span><input id="f-name"></label>
+              <label><span data-i18n="tgt.headline">One-line headline</span><input id="f-headline" placeholder="Frontend developer (React, Next.js)"></label>
             </div>
             <div class="row2">
-              <label>Phone<input id="f-phone"></label>
-              <label>Links<input id="f-links" placeholder="linkedin.com/in/you  github.com/you"></label>
+              <label><span data-i18n="tgt.phone">Phone</span><input id="f-phone"></label>
+              <label><span data-i18n="tgt.links">Links</span><input id="f-links" placeholder="linkedin.com/in/you  github.com/you"></label>
             </div>
-            <div class="actions"><button class="btn primary" type="submit">Save</button></div>
+            <div class="actions"><button class="btn primary" type="submit" data-i18n="act.save">Save</button></div>
           </form>
 
           <div class="card" id="s-cv">
-            <h2>Your CV</h2>
-            <p class="hint">Attached to every application email and used to judge which jobs fit you.</p>
+            <h2 data-i18n="set.cv">Your CV</h2>
+            <p class="hint" data-i18n="set.cvHint">Attached to every application email and used to judge which jobs fit you.</p>
             <label class="drop" id="cv-drop">
               <input type="file" id="cv-file" accept=".pdf,.docx,.txt" hidden>
               <span id="cv-label">Drop your CV here or click to choose (PDF or Word)</span>
@@ -186,110 +190,110 @@
           </div>
 
           <div class="card" id="s-gmail">
-            <h2>Gmail</h2>
+            <h2 data-i18n="toc.gmail">Gmail</h2>
             <div id="gmail-connected" hidden>
-              <p class="ok-line">Connected as <b id="gmail-addr"></b></p>
+              <p class="ok-line"><span data-i18n="gmail.as">Connected as</span> <b id="gmail-addr"></b></p>
               <div class="actions left">
-                <button class="btn ghost" id="btn-gmail-test">Send a test email to myself</button>
-                <button class="btn ghost danger" id="btn-gmail-disc">Disconnect</button>
+                <button class="btn ghost" id="btn-gmail-test" data-i18n="set.gmailTest">Send a test email to myself</button>
+                <button class="btn ghost danger" id="btn-gmail-disc" data-i18n="set.gmailDisc">Disconnect</button>
               </div>
             </div>
             <form id="gmail-form">
               <ol class="steps">
-                <li>Turn on 2-Step Verification for your Google account.</li>
-                <li>Open <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener">myaccount.google.com/apppasswords</a>, create one named "JobHunter", and copy the 16 letters.</li>
-                <li>Paste it below. JobHunter uses it to send applications and read replies, nothing else.</li>
+                <li data-i18n="gmail.s1">Turn on 2-Step Verification for your Google account.</li>
+                <li data-i18n="gmail.s2">Open <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener">myaccount.google.com/apppasswords</a>, create one named "JobHunter", and copy the 16 letters.</li>
+                <li data-i18n="gmail.s3">Paste it below. JobHunter uses it to send applications and read replies, nothing else.</li>
               </ol>
               <div class="row2">
-                <label>Gmail address<input id="g-addr" type="email" autocomplete="username" placeholder="you@gmail.com"></label>
-                <label>App password<input id="g-pass" type="password" autocomplete="new-password" placeholder="xxxx xxxx xxxx xxxx"></label>
+                <label><span data-i18n="gmail.addr">Gmail address</span><input id="g-addr" type="email" autocomplete="username" placeholder="you@gmail.com"></label>
+                <label><span data-i18n="gmail.pass">App password</span><input id="g-pass" type="password" autocomplete="new-password" placeholder="xxxx xxxx xxxx xxxx"></label>
               </div>
-              <div class="actions left"><button class="btn primary" type="submit">Connect Gmail</button></div>
+              <div class="actions left"><button class="btn primary" type="submit" data-i18n="set.connectGmail">Connect Gmail</button></div>
             </form>
           </div>
 
           <form class="card" id="s-sites">
-            <h2>Job sites</h2>
-            <p class="hint">Searched without logging in, so your accounts are never touched.</p>
+            <h2 data-i18n="set.sites">Job sites</h2>
+            <p class="hint" data-i18n="set.sitesHint">Searched without logging in, so your accounts are never touched.</p>
             <div class="toggles">
-              <label class="tg"><input type="checkbox" data-src="linkedin"><span><b>LinkedIn Jobs</b>Newest jobs first, including ones with an applicant limit</span></label>
-              <label class="tg"><input type="checkbox" data-src="wuzzuf"><span><b>Wuzzuf</b>Egypt's biggest job board</span></label>
-              <label class="tg"><input type="checkbox" data-src="remotive"><span><b>Remotive</b>Remote jobs worldwide</span></label>
-              <label class="tg"><input type="checkbox" data-src="jobicy"><span><b>Jobicy</b>Remote jobs worldwide</span></label>
-              <label class="tg"><input type="checkbox" data-src="remoteok"><span><b>RemoteOK</b>Remote jobs, mostly senior</span></label>
-              <label class="tg"><input type="checkbox" data-src="arbeitnow"><span><b>Arbeitnow</b>Europe, many with visa sponsorship</span></label>
+              <label class="tg"><input type="checkbox" data-src="linkedin"><span><b>LinkedIn Jobs</b><span data-i18n="sites.liD">Newest jobs first, including ones with an applicant limit</span></span></label>
+              <label class="tg"><input type="checkbox" data-src="wuzzuf"><span><b>Wuzzuf</b><span data-i18n="sites.wzD">Egypt's biggest job board</span></span></label>
+              <label class="tg"><input type="checkbox" data-src="remotive"><span><b>Remotive</b><span data-i18n="sites.remoteD">Remote jobs worldwide</span></span></label>
+              <label class="tg"><input type="checkbox" data-src="jobicy"><span><b>Jobicy</b><span data-i18n="sites.remoteD">Remote jobs worldwide</span></span></label>
+              <label class="tg"><input type="checkbox" data-src="remoteok"><span><b>RemoteOK</b><span data-i18n="sites.roD">Remote jobs, mostly senior</span></span></label>
+              <label class="tg"><input type="checkbox" data-src="arbeitnow"><span><b>Arbeitnow</b><span data-i18n="sites.arD">Europe, many with visa sponsorship</span></span></label>
             </div>
-            <div class="actions"><button class="btn primary" type="submit">Save</button></div>
+            <div class="actions"><button class="btn primary" type="submit" data-i18n="act.save">Save</button></div>
           </form>
 
           <form class="card" id="s-posts">
-            <h2>Hiring posts</h2>
-            <p class="hint">Reads new "we're hiring" posts on Facebook groups and LinkedIn, pulls the email out of the post and applies. You sign in yourself in a separate window; JobHunter never sees your password.</p>
-            <div class="warn">Facebook and LinkedIn can limit accounts that look automated. To stay safe, posts are read only twice a day (between 10 AM and 10 PM, at least 5 hours apart), two pages at a time. If a site asks for a security check, JobHunter turns post reading off by itself.</div>
+            <h2 data-i18n="set.posts">Hiring posts</h2>
+            <p class="hint" data-i18n="set.postsHint">Reads new "we're hiring" posts on Facebook groups and LinkedIn, pulls the email out of the post and applies. You sign in yourself in a separate window; JobHunter never sees your password.</p>
+            <div class="warn" data-i18n="posts.warn">Facebook and LinkedIn can limit accounts that look automated. To stay safe, posts are read only twice a day (between 10 AM and 10 PM, at least 5 hours apart), two pages at a time. If a site asks for a security check, JobHunter turns post reading off by itself.</div>
             <div class="warn bad-warn" id="social-stopped" hidden></div>
-            <div class="connect-row" style="border:0;padding-top:0"><p class="hint" id="social-last" style="margin:0"></p><span></span><button type="button" class="btn small ghost" id="btn-read-posts">Read posts now</button></div>
+            <div class="connect-row" style="border:0;padding-top:0"><p class="hint" id="social-last" style="margin:0"></p><span></span><button type="button" class="btn small ghost" id="btn-read-posts" data-i18n="set.readPosts">Read posts now</button></div>
             <div class="connect-row">
-              <div><b>LinkedIn posts</b><span id="li-state" class="state"></span></div>
+              <div><b data-i18n="posts.li">LinkedIn posts</b><span id="li-state" class="state"></span></div>
               <label class="switch"><input type="checkbox" id="f-li-posts"><i></i></label>
-              <button type="button" class="btn small ghost" data-login="linkedin">Sign in</button>
+              <button type="button" class="btn small ghost" data-login="linkedin" data-i18n="soc.signin">Sign in</button>
             </div>
             <div class="connect-row">
-              <div><b>Facebook groups</b><span id="fb-state" class="state"></span></div>
+              <div><b data-i18n="posts.fb">Facebook groups</b><span id="fb-state" class="state"></span></div>
               <label class="switch"><input type="checkbox" id="f-fb-posts"><i></i></label>
-              <button type="button" class="btn small ghost" data-login="facebook">Sign in</button>
+              <button type="button" class="btn small ghost" data-login="facebook" data-i18n="soc.signin">Sign in</button>
             </div>
-            <label>Facebook groups to watch <span class="opt">one link per line, you must be a member</span>
+            <label><span data-i18n="posts.groups">Facebook groups to watch</span> <span class="opt" data-i18n="posts.groupsHint">one link per line, you must be a member</span>
               <textarea id="f-groups" rows="4" placeholder="https://www.facebook.com/groups/egyptian.developers.jobs"></textarea>
             </label>
-            <label class="check"><input type="checkbox" id="f-show-browser"> Show the browser window while it reads</label>
-            <div class="actions"><button class="btn primary" type="submit">Save</button></div>
+            <label class="check"><input type="checkbox" id="f-show-browser"> <span data-i18n="posts.show">Show the browser window while it reads</span></label>
+            <div class="actions"><button class="btn primary" type="submit" data-i18n="act.save">Save</button></div>
           </form>
 
           <form class="card" id="s-auto">
-            <h2>Automation</h2>
-            <label class="check"><input type="checkbox" id="a-enabled"> Search automatically while this laptop is on</label>
+            <h2 data-i18n="set.auto">Automation</h2>
+            <label class="check"><input type="checkbox" id="a-enabled"> <span data-i18n="auto.enabled">Search automatically while this laptop is on</span></label>
             <div class="row3">
-              <label>Search every
-                <select id="a-interval"><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option><option value="60">1 hour</option></select>
+              <label><span data-i18n="auto.every">Search every</span>
+                <select id="a-interval"><option value="10" data-i18n="auto.m10">10 minutes</option><option value="15" data-i18n="auto.m15">15 minutes</option><option value="20" data-i18n="auto.m20">20 minutes</option><option value="30" data-i18n="auto.m30">30 minutes</option><option value="60" data-i18n="auto.h1">1 hour</option></select>
               </label>
-              <label>Max emails per day<input id="a-limit" type="number" min="1" max="100"></label>
-              <label>Only jobs scoring at least <output id="a-score-out"></output>
+              <label><span data-i18n="auto.limit">Max emails per day</span><input id="a-limit" type="number" min="1" max="100"></label>
+              <label><span data-i18n="auto.score">Only jobs scoring at least</span> <output id="a-score-out"></output>
                 <input id="a-score" type="range" min="30" max="95" step="5">
               </label>
             </div>
             <fieldset class="radios">
-              <legend>When a matching job has an email</legend>
-              <label><input type="radio" name="mode" value="auto"> Send my application automatically</label>
-              <label><input type="radio" name="mode" value="review"> Prepare it and wait for me to approve</label>
+              <legend data-i18n="auto.when">When a matching job has an email</legend>
+              <label><input type="radio" name="mode" value="auto"> <span data-i18n="auto.send">Send my application automatically</span></label>
+              <label><input type="radio" name="mode" value="review"> <span data-i18n="auto.review">Prepare it and wait for me to approve</span></label>
             </fieldset>
-            <label class="check"><input type="checkbox" id="a-notify"> Windows notifications for new jobs and replies</label>
-            <label class="check"><input type="checkbox" id="a-dry"> Test mode: write the emails but don't send them</label>
-            <div class="actions"><button class="btn primary" type="submit">Save</button></div>
+            <label class="check"><input type="checkbox" id="a-notify"> <span data-i18n="auto.notify">Windows notifications for new jobs and replies</span></label>
+            <label class="check"><input type="checkbox" id="a-dry"> <span data-i18n="auto.dry">Test mode: write the emails but don't send them</span></label>
+            <div class="actions"><button class="btn primary" type="submit" data-i18n="act.save">Save</button></div>
           </form>
 
           <form class="card" id="s-email">
-            <h2>Email template</h2>
-            <p class="hint">Used when AI writing is off. Placeholders: {title} {company} {name} {headline} {skills} {phone} {links}</p>
-            <label>Subject<input id="t-subject"></label>
-            <label>Body<textarea id="t-body" rows="11"></textarea></label>
-            <div class="actions"><button class="btn primary" type="submit">Save</button></div>
+            <h2 data-i18n="set.email">Email template</h2>
+            <p class="hint" data-i18n="mail.hint">Used when AI writing is off. Placeholders: {title} {company} {name} {headline} {skills} {phone} {links}</p>
+            <label><span data-i18n="mail.subject">Subject</span><input id="t-subject"></label>
+            <label><span data-i18n="mail.body">Body</span><textarea id="t-body" rows="11"></textarea></label>
+            <div class="actions"><button class="btn primary" type="submit" data-i18n="act.save">Save</button></div>
           </form>
 
           <form class="card" id="s-ai">
-            <h2>AI writing <span class="opt">optional</span></h2>
-            <p class="hint">With an API key, JobHunter writes a tailored email for every job and judges fit more accurately. Gemini has a free tier (get a key at aistudio.google.com).</p>
+            <h2><span data-i18n="set.ai">AI writing</span> <span class="opt" data-i18n="set.optional">optional</span></h2>
+            <p class="hint" data-i18n="ai.hint">With an API key, JobHunter writes a tailored email for every job and judges fit more accurately. Gemini has a free tier (get a key at aistudio.google.com).</p>
             <div class="row3">
-              <label>Provider
-                <select id="ai-provider"><option value="none">Off</option><option value="gemini">Google Gemini</option><option value="anthropic">Anthropic Claude</option><option value="openai">OpenAI</option></select>
+              <label><span data-i18n="ai.provider">Provider</span>
+                <select id="ai-provider"><option value="none" data-i18n="ai.off">Off</option><option value="gemini">Google Gemini</option><option value="anthropic">Anthropic Claude</option><option value="openai">OpenAI</option></select>
               </label>
-              <label>Model <span class="opt">blank = default</span><input id="ai-model"></label>
-              <label>API key<input id="ai-key" type="password" autocomplete="off" placeholder="Paste to change"></label>
+              <label><span data-i18n="ai.model">Model</span> <span class="opt" data-i18n="ai.blank">blank = default</span><input id="ai-model"></label>
+              <label><span data-i18n="ai.key">API key</span><input id="ai-key" type="password" autocomplete="off" data-i18n-ph="ai.pasteChange" placeholder="Paste to change"></label>
             </div>
-            <div class="actions"><span id="ai-status" class="ai-status" aria-live="polite"></span><button type="button" class="btn ghost" id="btn-ai-test">Test</button><button class="btn primary" type="submit">Save</button></div>
+            <div class="actions"><span id="ai-status" class="ai-status" aria-live="polite"></span><button type="button" class="btn ghost" id="btn-ai-test" data-i18n="act.test">Test</button><button class="btn primary" type="submit" data-i18n="act.save">Save</button></div>
           </form>
 
           <div class="card" id="s-log">
-            <h2>Activity log</h2>
+            <h2 data-i18n="set.log">Activity log</h2>
             <div id="log" class="log"></div>
           </div>
         </div>
@@ -305,11 +309,11 @@
 <!-- Paste modal -->
 <dialog id="paste-dlg">
   <form method="dialog" id="paste-form">
-    <h2>Add a job post</h2>
-    <p class="hint">Paste a post from anywhere (WhatsApp, Telegram, a group). JobHunter pulls out the email and scores it.</p>
-    <label>Post text<textarea id="paste-text" rows="9" required></textarea></label>
-    <label>Link <span class="opt">optional</span><input id="paste-url"></label>
-    <div class="actions"><button class="btn ghost" value="cancel" formnovalidate>Cancel</button><button class="btn primary" id="paste-go" value="ok">Add post</button></div>
+    <h2 data-i18n="paste.title">Add a job post</h2>
+    <p class="hint" data-i18n="paste.hint">Paste a post from anywhere (WhatsApp, Telegram, a group). JobHunter pulls out the email and scores it.</p>
+    <label><span data-i18n="paste.text">Post text</span><textarea id="paste-text" rows="9" required></textarea></label>
+    <label><span data-i18n="paste.link">Link</span> <span class="opt" data-i18n="set.optional">optional</span><input id="paste-url"></label>
+    <div class="actions"><button class="btn ghost" value="cancel" formnovalidate data-i18n="act.cancel">Cancel</button><button class="btn primary" id="paste-go" value="ok" data-i18n="paste.add">Add post</button></div>
   </form>
 </dialog>
 
