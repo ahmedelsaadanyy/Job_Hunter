@@ -28,7 +28,7 @@ en: {
   "act.save": "Save", "act.cancel": "Cancel", "act.test": "Test",
   "paste.title": "Add a job post", "paste.hint": "Paste a post from anywhere (WhatsApp, Telegram, a group). JobHunter pulls out the email and scores it.", "paste.add": "Add post",
   "theme.dark": "Dark mode", "theme.light": "Light mode", "lang.name": "عربي",
-  "time.now": "just now", "time.min": "min ago", "time.h": "h ago", "time.d": "d ago", "time.moment": "any moment", "time.inMin": "in {n} min",
+  "time.now": "just now", "time.min": "{n} min ago", "time.h": "{n} h ago", "time.d": "{n} d ago", "time.moment": "any moment", "time.inMin": "in {n} min",
   "st.starting": "Starting…", "st.paused": "Paused", "st.offline": "Offline, waiting for internet", "st.firstSearch": "Starting the first search",
   "st.auto": "Automatic search is paused.", "st.noNet": "No internet right now. JobHunter resumes when you're back online.",
   "st.lastNever": "not yet", "st.last": "Last search {x}", "st.next": "next {x}", "st.autoSearch": "Searching automatically. {x}.",
