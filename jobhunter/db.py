@@ -162,3 +162,25 @@ def log(msg, level="info"):
     execute("INSERT INTO logs(ts,level,msg) VALUES(?,?,?)", (now_iso(), level, str(msg)[:2000]))
     execute("DELETE FROM logs WHERE id < (SELECT MAX(id) - 2000 FROM logs)")
     print(f"[{level}] {msg}", flush=True)
+
+
+def mark_interrupted_runs():
+    """Close runs left open by a previous boot (crash / kill / power loss).
+
+    Any row with finished_at IS NULL must belong to an older process,
+    because the current boot has not started a cycle yet. Only the runs
+    bookkeeping is touched - jobs / applications are never modified here.
+    Returns the number of rows closed.
+    """
+    with _lock:
+        c = conn()
+        now = now_iso()
+        cur = c.execute(
+            "UPDATE runs SET finished_at=?, error='interrupted' WHERE finished_at IS NULL",
+            (now,),
+        )
+        c.commit()
+        n = cur.rowcount
+    if n:
+        log(f"Closed {n} interrupted run(s) from a previous boot")
+    return n
