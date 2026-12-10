@@ -52,7 +52,7 @@ def status():
             "found": c("SELECT COUNT(*) n FROM jobs"),
             "matched": c("SELECT COUNT(*) n FROM jobs WHERE status IN ('ready','apply_manually','applied','duplicate')"),
             "applied": c("SELECT COUNT(*) n FROM applications WHERE status IN ('sent','replied','bounced','test')")
-                       + c("SELECT COUNT(*) n FROM applications WHERE method='manual'"),
+                       + c("SELECT COUNT(*) n FROM applications WHERE method='manual' AND status NOT IN ('sent','replied','bounced','test','failed')"),
             "replied": c("SELECT COUNT(DISTINCT application_id) n FROM replies WHERE category!='bounce'"),
             "unseen_replies": unseen,
             "ready": c("SELECT COUNT(*) n FROM jobs WHERE status='ready'"),
