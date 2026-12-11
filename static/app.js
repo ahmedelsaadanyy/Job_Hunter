@@ -29,7 +29,7 @@ en: {
   "paste.title": "Add a job post", "paste.hint": "Paste a post from anywhere (WhatsApp, Telegram, a group). JobHunter pulls out the email and scores it.", "paste.add": "Add post",
   "theme.dark": "Dark mode", "theme.light": "Light mode", "lang.name": "عربي",
   "time.now": "just now", "time.min": "min ago", "time.h": "h ago", "time.d": "d ago", "time.moment": "any moment", "time.inMin": "in {n} min",
-  "st.starting": "Starting…", "st.paused": "Paused", "st.offline": "Offline, waiting for internet", "st.firstSearch": "Starting the first search",
+  "st.starting": "Starting…", "st.paused": "Paused", "st.offline": "Offline, waiting for internet", "st.firstSearch": "Starting the first search", "st.preparing": "Getting ready to work…",
   "st.auto": "Automatic search is paused.", "st.noNet": "No internet right now. JobHunter resumes when you're back online.",
   "st.lastNever": "not yet", "st.last": "Last search {x}", "st.next": "next {x}", "st.autoSearch": "Searching automatically. {x}.",
   "st.sentToday": "{n} of {l} emails sent today", "st.ready": "{n} ready to send", "st.manual": "{n} to apply on the site",
@@ -139,7 +139,7 @@ ar: {
   "paste.title": "أضف منشور وظيفة", "paste.hint": "الصق منشورا من أي مكان (واتساب، تيليجرام، مجموعة). JobHunter يستخرج الإيميل ويقيّمه.", "paste.add": "أضف المنشور",
   "theme.dark": "الوضع الداكن", "theme.light": "الوضع الفاتح", "lang.name": "EN",
   "time.now": "الآن", "time.min": "منذ {n} د", "time.h": "منذ {n} س", "time.d": "منذ {n} ي", "time.moment": "بأي لحظة", "time.inMin": "بعد {n} د",
-  "st.starting": "جارٍ البدء…", "st.paused": "متوقف", "st.offline": "غير متصل، بانتظار الإنترنت", "st.firstSearch": "جارٍ بدء أول بحث",
+  "st.starting": "جارٍ البدء…", "st.paused": "متوقف", "st.offline": "غير متصل، بانتظار الإنترنت", "st.firstSearch": "جارٍ بدء أول بحث", "st.preparing": "جارٍ الاستعداد للعمل…",
   "st.auto": "البحث التلقائي متوقف.", "st.noNet": "لا يوجد إنترنت الآن. يستأنف JobHunter عند عودتك.",
   "st.lastNever": "أبدا", "st.last": "آخر بحث {x}", "st.next": "التالي {x}", "st.autoSearch": "بحث تلقائي. {x}.",
   "st.sentToday": "تم إرسال {n} من {l} إيميل اليوم", "st.ready": "{n} جاهزة للإرسال", "st.manual": "{n} للتقديم على الموقع",
@@ -344,7 +344,7 @@ async function refreshStatus() {
   if (e.running) { line = e.phase || t("st.starting"); dot = "live"; }
   else if (e.paused) { line = t("st.paused"); dot = ""; }
   else if (e.online === false) { line = t("st.offline"); dot = "off"; }
-  else { line = e.next_run ? until(e.next_run) : t("st.firstSearch"); dot = "live"; }
+  else { line = e.next_run ? until(e.next_run) : e.last_run ? t("st.preparing") : t("st.firstSearch"); dot = "live"; }
   $("#engine-pill").innerHTML = `<span class="dot ${dot}"></span>${esc(line)}`;
   $("#engine-line").textContent = e.running ? (e.phase || t("st.starting")) + "…" :
     (e.paused ? t("st.auto") : e.online === false ? t("st.noNet") :
