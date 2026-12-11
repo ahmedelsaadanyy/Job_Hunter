@@ -37,8 +37,17 @@ def status():
         login_busy = social.login_in_progress()
     except Exception:
         soc_avail, login_busy = False, False
+    eng = dict(engine.state)
+    if not eng.get("last_run"):
+        # In-memory last_run is None right after a restart: fall back to the
+        # persisted MAX(finished_at) so the UI shows "preparing" instead of
+        # "starting the first search" when old runs exist.
+        try:
+            eng["last_run"] = engine.persisted_last_run()
+        except Exception:
+            pass
     return {
-        "engine": engine.state,
+        "engine": eng,
         "setup": {
             "profile": bool(s["profile"].get("roles")) and bool(s["profile"].get("full_name")),
             "cv": bool(db.cv_file()),

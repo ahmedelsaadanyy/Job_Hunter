@@ -80,6 +80,18 @@ def sent_today():
     return r["n"] if r else 0
 
 
+def persisted_last_run():
+    """Last finished run saved in the DB (survives restarts, unlike state['last_run']).
+
+    Returns the MAX(finished_at) ISO string or None when no run has finished yet.
+    """
+    try:
+        row = db.one("SELECT MAX(finished_at) m FROM runs WHERE finished_at IS NOT NULL")
+        return (row or {}).get("m")
+    except Exception:
+        return None
+
+
 def recently_emailed(addr, days=30):
     since = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat(timespec="seconds")
     return db.one("SELECT id FROM applications WHERE lower(to_email)=? AND sent_at>=? AND status!='failed'",
@@ -450,6 +462,13 @@ def start():
         db.mark_interrupted_runs()
     except Exception as e:
         db.log(f"Interrupted-run cleanup failed: {e}", "warn")
+    try:
+        # Hydrate in-memory last_run from persisted history so /api/status
+        # shows "preparing" (not "first search") right after a restart.
+        if not state.get("last_run"):
+            state["last_run"] = persisted_last_run()
+    except Exception as e:
+        db.log(f"Last-run restore failed: {e}", "warn")
     try:
         revalidate_ready()
     except Exception as e:
